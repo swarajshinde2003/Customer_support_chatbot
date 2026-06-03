@@ -1,19 +1,11 @@
 from langchain_openai import ChatOpenAI
-import os
-from dotenv import load_dotenv
-load_dotenv()
+from tech.config import OLLAMA_API_KEY, LLM_BASE_URL, LLM_MODEL, LLM_TEMPERATURE
 
 
-def llm():
-    api_key  = os.getenv("OLLAMA_API_KEY")
-    llm = ChatOpenAI(
-        model="gpt-oss:120b",
-        base_url="https://ollama.com/v1",
-        api_key=api_key,
-        temperature=0.2
-        
+def llm() -> ChatOpenAI:
+    return ChatOpenAI(
+        model=LLM_MODEL,
+        base_url=LLM_BASE_URL,
+        api_key=OLLAMA_API_KEY,
+        temperature=LLM_TEMPERATURE,
     )
-    return llm
-# load_dotenv()  # 👈 important
-# api_key  = os.getenv("OLLAMA_API_KEY")
-# print(api_key)

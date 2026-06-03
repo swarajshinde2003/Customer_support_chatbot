@@ -1,0 +1,30 @@
+# ── API backend ────────────────────────────────────────────────────────────────
+fastapi==0.115.12
+uvicorn[standard]==0.34.3
+
+# ── Streamlit UI ────────────────────────────────────────────────────────────────
+streamlit==1.45.1
+requests==2.32.3
+
+# ── Core utilities ──────────────────────────────────────────────────────────────
+pydantic==2.11.4
+python-dotenv==1.1.0
+pypdf==5.5.0
+
+# ── LangChain ecosystem ─────────────────────────────────────────────────────────
+langchain==0.3.25
+langchain-community==0.3.23
+langchain-core>=0.3.59
+langchain-openai==0.3.17
+langchain-text-splitters==0.3.8
+langchain-huggingface>=0.1.0
+
+# ── Vector store – Pinecone ─────────────────────────────────────────────────────
+langchain-pinecone==0.2.4
+pinecone==6.0.2
+
+# ── Observability – LangSmith ───────────────────────────────────────────────────
+langsmith==0.3.45
+
+# ── Embeddings ──────────────────────────────────────────────────────────────────
+sentence-transformers>=2.2.0

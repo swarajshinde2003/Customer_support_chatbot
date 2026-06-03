@@ -1,13 +1,17 @@
-from langchain_community.vectorstores import FAISS
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_pinecone import PineconeVectorStore
+
+from tech.config import PINECONE_INDEX_NAME, PINECONE_NAMESPACE
+from tech.embeddings import get_embeddings
+
 
 class Embeds:
-    def __init__(self ,vector_file_path : str= r"F:\GEN_AI_PROJECT\Customer_support_chatbot\vectors\faiss_index" ):
-        self.vector_file_path = vector_file_path
-    
-    def load_vec(self):
-        embeddings = HuggingFaceEmbeddings()
-        vectorstore = FAISS.load_local(self.vector_file_path,
-                                       embeddings,
-                                       allow_dangerous_deserialization=True)
-        return vectorstore
+    def load_vec(self) -> PineconeVectorStore:
+        """Return a PineconeVectorStore connected to the existing index."""
+        embeddings = get_embeddings()
+        return PineconeVectorStore(
+            index_name=PINECONE_INDEX_NAME,
+            embedding=embeddings,
+            namespace=PINECONE_NAMESPACE,
+            text_key="text",
+        )
+

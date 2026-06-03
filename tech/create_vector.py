@@ -1,12 +1,43 @@
-from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS
+from pinecone import Pinecone, ServerlessSpec
+from langchain_pinecone import PineconeVectorStore
+
+from tech.config import (
+    PINECONE_API_KEY,
+    PINECONE_INDEX_NAME,
+    PINECONE_CLOUD,
+    PINECONE_REGION,
+    PINECONE_METRIC,
+    PINECONE_DIMENSION,
+    PINECONE_NAMESPACE,
+)
+from tech.embeddings import get_embeddings
+
 
 class Vectors:
-    def __init__(self , chunk , vector_file_path : str= r"F:\GEN_AI_PROJECT\Customer_support_chatbot\vectors\faiss_index" ):
-        self.vector_file_path = vector_file_path
+    def __init__(self, chunk):
         self.chunk = chunk
-    def embed(self):
-        embedding = HuggingFaceEmbeddings()
-        vectorstore = FAISS.from_documents(self.chunk , embedding)
-        vectorstore.save_local(self.vector_file_path)                
+
+    def embed(self) -> PineconeVectorStore:
+        """Upsert document chunks into Pinecone and return the vector store."""
+        pc = Pinecone(api_key=PINECONE_API_KEY)
+        try:
+            pc.describe_index(PINECONE_INDEX_NAME)
+        except Exception:
+            print(f"[create_vector] Creating Pinecone index: {PINECONE_INDEX_NAME}")
+            pc.create_index(
+                name=PINECONE_INDEX_NAME,
+                dimension=PINECONE_DIMENSION,
+                metric=PINECONE_METRIC,
+                spec=ServerlessSpec(cloud=PINECONE_CLOUD, region=PINECONE_REGION),
+            )
+
+        embeddings = get_embeddings()
+        vectorstore = PineconeVectorStore.from_documents(
+            documents=self.chunk,
+            embedding=embeddings,
+            index_name=PINECONE_INDEX_NAME,
+            namespace=PINECONE_NAMESPACE,
+        )
+        return vectorstore
+
     

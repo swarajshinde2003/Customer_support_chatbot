@@ -13,3 +13,13 @@ customer_env
 # Python cache
 __pycache__/
 *.pyc
+
+# Local vector store (FAISS legacy)
+vectors/
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Pinecone / model cache
+.cache/
+*.pkl

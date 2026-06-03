@@ -1,22 +1,24 @@
+import os
+from langchain_core.runnables import RunnableConfig
+
 
 class query:
-    def __init__(self, qa_chain , question: str):
-        self.qa_chain  = qa_chain
+    def __init__(self, qa_chain, question: str):
+        self.qa_chain = qa_chain
         self.question = question
-    
-    # def response(self):
-    #     output = self.qa_chain.invoke({"query" : self.question})
-    #     return output["result"]
-    
-    def response(self):
-        history = []
-        while True:
-            query = self.question
-            if query.lower() in ["quit" , "exit" , "bye"]:
-                print("Answer : Goodbye !")
-                break
-            
-            result = self.qa_chain({"question" : query} , {"chat_history" : history})
-            history.append({query, result["answer"]})
-            return result["answer"] 
+
+    def response(self) -> str:
+        config = RunnableConfig(
+            run_name="customer-support-rag",
+            tags=["customer-support", "pinecone"],
+            metadata={
+                "project": os.getenv("LANGCHAIN_PROJECT", "customer-support-chatbot"),
+                "vector_store": "pinecone",
+            },
+        )
+        result = self.qa_chain.invoke(
+            {"question": self.question, "chat_history": []},
+            config=config,
+        )
+        return result["answer"]
         

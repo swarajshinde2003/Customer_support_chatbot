@@ -1,6 +1,6 @@
 # Virtual environment
 venv/
-env/
+# env/
 calculator_env/
 .vscode/
 .vscode
@@ -8,7 +8,7 @@ customer_env
 customer_env/
 customer_env
 # Environment variables
-.env
+# .env
 
 # Python cache
 __pycache__/
